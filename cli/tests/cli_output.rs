@@ -10,7 +10,7 @@ fn default_output_is_human_readable() {
 
     let stdout = String::from_utf8(output.stdout).expect("stdout was not valid UTF-8");
 
-    assert!(stdout.contains("[PASS] Sample check"));
+    assert!(stdout.contains("✓ Sample check"));
     assert!(stdout.contains("Sample check passed successfully."));
 }
 
