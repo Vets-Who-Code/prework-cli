@@ -23,6 +23,21 @@ pub fn print_json(result: &CheckResult) -> Result<(), serde_json::Error> {
     Ok(())
 }
 
+pub fn print_human_results(results: &[CheckResult]) {
+    for result in results {
+        print_human(result);
+    }
+
+    let passed = results.iter().filter(|result| result.passed).count();
+    println!("\n{passed} of {} passed", results.len());
+}
+
+pub fn print_json_results(results: &[CheckResult]) -> Result<(), serde_json::Error> {
+    let json = serde_json::to_string_pretty(results)?;
+    println!("{json}");
+    Ok(())
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
